@@ -14,7 +14,7 @@ if (!root) throw new Error("Application mount point is missing.");
 root.innerHTML = `
   <header class="hero">
     <nav class="topbar" aria-label="Primary">
-      <a class="brand" href="https://systemslibrarian.github.io/crypto-lab/">Crypto Lab</a>
+      <a class="brand" href="https://crypto-lab.systemslibrarian.dev/">Crypto Lab</a>
       <div class="nav-links">
         <a href="#lesson">Lesson</a>
         <a href="#evidence">Evidence</a>
