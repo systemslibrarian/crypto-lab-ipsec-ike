@@ -1,0 +1,26 @@
+[
+  {
+    "doi": "10.17487/RFC7296",
+    "citation": "C. Kaufman, P. Hoffman, Y. Nir, P. Eronen, T. Kivinen. Internet Key Exchange Protocol Version 2 (IKEv2). RFC 7296, 2014.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "IKEv2 specification",
+    "note": "The protocol specification for the key-establishment exchange."
+  },
+  {
+    "doi": "10.17487/RFC4301",
+    "citation": "S. Kent, K. Seo. Security Architecture for the Internet Protocol. RFC 4301, 2005.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "IPsec architecture",
+    "note": "The architecture reference for policy processing and security associations."
+  },
+  {
+    "doi": "10.17487/RFC4106",
+    "citation": "J. Viega, D. McGrew. The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP). RFC 4106, 2005.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "AES-GCM for ESP",
+    "note": "The published encryption profile for the ESP record component."
+  }
+]

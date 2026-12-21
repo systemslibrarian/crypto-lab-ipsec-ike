@@ -71,3 +71,15 @@ See [the implementation brief](docs/e-k-03-brief.md) for exact source sections, 
 ## License
 
 [MIT](LICENSE)
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **IKEv2 specification.** C. Kaufman, P. Hoffman, Y. Nir, P. Eronen, T. Kivinen. Internet Key Exchange Protocol Version 2 (IKEv2). RFC 7296, 2014. [doi:10.17487/RFC7296](https://doi.org/10.17487/RFC7296). The protocol specification for the key-establishment exchange.
+- **IPsec architecture.** S. Kent, K. Seo. Security Architecture for the Internet Protocol. RFC 4301, 2005. [doi:10.17487/RFC4301](https://doi.org/10.17487/RFC4301). The architecture reference for policy processing and security associations.
+- **AES-GCM for ESP.** J. Viega, D. McGrew. The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP). RFC 4106, 2005. [doi:10.17487/RFC4106](https://doi.org/10.17487/RFC4106). The published encryption profile for the ESP record component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

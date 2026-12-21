@@ -1,0 +1,54 @@
+{
+  "checkedUtc": "2026-12-21T13:38:22.068495+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC7296",
+      "crossrefDoi": "10.17487/rfc7296",
+      "title": "Internet Key Exchange Protocol Version 2 (IKEv2)",
+      "authors": [
+        "C. Kaufman",
+        "P. Hoffman",
+        "Y. Nir",
+        "P. Eronen",
+        "T. Kivinen"
+      ],
+      "year": 2014,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7296",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7296",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc7296.txt",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and official-source searches; no catalog identity assigned.",
+      "citation": "C. Kaufman, P. Hoffman, Y. Nir, P. Eronen, T. Kivinen. Internet Key Exchange Protocol Version 2 (IKEv2). RFC 7296, 2014."
+    },
+    {
+      "doi": "10.17487/RFC4301",
+      "crossrefDoi": "10.17487/rfc4301",
+      "title": "Security Architecture for the Internet Protocol",
+      "authors": ["S. Kent", "K. Seo"],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4301",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4301",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4301.txt",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and official-source searches; no catalog identity assigned.",
+      "citation": "S. Kent, K. Seo. Security Architecture for the Internet Protocol. RFC 4301, 2005."
+    },
+    {
+      "doi": "10.17487/RFC4106",
+      "crossrefDoi": "10.17487/rfc4106",
+      "title": "The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP)",
+      "authors": ["J. Viega", "D. McGrew"],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4106",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4106.txt",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4106",
+      "catalogId": null,
+      "catalogIdentityStatus": "Unresolved after bounded DOI and title searches in both halves of the Master Catalog; no identity assigned.",
+      "citation": "J. Viega, D. McGrew. The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP). RFC 4106, 2005."
+    }
+  ]
+}

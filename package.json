@@ -13,12 +13,14 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "build": "tsc --noEmit && vite build && node scripts/verify-build.mjs",
+    "build": "npm run reading:check && tsc --noEmit && vite build && node scripts/verify-build.mjs",
     "test:e2e": "playwright test",
     "test:claims": "playwright test claims.spec.ts",
     "test:a11y": "playwright test a11y.spec.ts",
     "test:mutations": "node scripts/claim-mutations.mjs",
-    "ci": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build"
+    "ci": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "repository": {
     "type": "git",
