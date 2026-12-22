@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:38:22.068495+00:00",
+  "checkedUtc": "2026-12-22T01:30:20.734851+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -49,6 +49,109 @@
       "catalogId": null,
       "catalogIdentityStatus": "Unresolved after bounded DOI and title searches in both halves of the Master Catalog; no identity assigned.",
       "citation": "J. Viega, D. McGrew. The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP). RFC 4106, 2005."
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": ["Morris J. Dworkin"],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "catalogId": "CL11469",
+      "checkedUtc": "2026-12-22T01:30:20.734441+00:00",
+      "catalogRowAtCheck": 35035,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.17487/RFC7748",
+      "crossrefDoi": "10.17487/rfc7748",
+      "title": "Elliptic Curves for Security",
+      "authors": ["A. Langley", "M. Hamburg", "S. Turner"],
+      "editors": [],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7748",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
+      "catalogId": "CL18696",
+      "checkedUtc": "2026-12-22T01:30:20.734602+00:00",
+      "catalogRowAtCheck": 43729,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.17487/RFC2104",
+      "crossrefDoi": "10.17487/rfc2104",
+      "title": "HMAC: Keyed-Hashing for Message Authentication",
+      "authors": ["H. Krawczyk", "M. Bellare", "R. Canetti"],
+      "editors": [],
+      "year": 1997,
+      "publisher": "RFC Editor",
+      "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc2104",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC2104",
+      "catalogId": "CL20103",
+      "checkedUtc": "2026-12-22T01:30:20.734702+00:00",
+      "catalogRowAtCheck": 44903,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": ["National Institute of Standards and Technology (US)"],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "catalogId": "CL11485",
+      "checkedUtc": "2026-12-22T01:30:20.734843+00:00",
+      "catalogRowAtCheck": 35051,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:30:20.734850+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The defining GCM construction behind the lab’s ESP encryption and authentication. RFC 4106 separately supplies the IPsec nonce and packet profile; this generic mode specification does not replace that profile."
+      },
+      {
+        "doi": "10.17487/RFC7748",
+        "catalogId": "CL18696",
+        "catalogRowAtCheck": 43729,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Specifies the X25519 function used by this lab’s bounded IKEv2 exchange. This is a component reference; the negotiated protocol and key schedule remain governed by IKEv2."
+      },
+      {
+        "doi": "10.17487/RFC2104",
+        "catalogId": "CL20103",
+        "catalogRowAtCheck": 44903,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines the HMAC construction instantiated with SHA-256 for the lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is specified by RFC 7296; it is separate from HKDF. The RFC’s historical hash examples are not the lab’s SHA-256 choice."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.197-upd1",
+        "catalogId": "CL11485",
+        "catalogRowAtCheck": 35051,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Defines AES-128, the block-cipher component of this lab’s AES-GCM-16/128 ESP suite. The GCM mode and the ESP packet profile are separate references above."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current Master Catalog work selection, preferring original construction publications and authoritative specifications for actual components. Published editions and unresolved catalog edition discrepancies disclosed; bibliography-only changes do not confer scientific review credit."
 }

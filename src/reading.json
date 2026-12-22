@@ -22,5 +22,37 @@
     "checkedUtc": "2026-12-21",
     "label": "AES-GCM for ESP",
     "note": "The published encryption profile for the ESP record component."
+  },
+  {
+    "label": "GCM authenticated-encryption construction",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-22",
+    "note": "The defining GCM construction behind the lab’s ESP encryption and authentication. RFC 4106 separately supplies the IPsec nonce and packet profile; this generic mode specification does not replace that profile."
+  },
+  {
+    "label": "X25519 key-agreement function",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-22",
+    "note": "Specifies the X25519 function used by this lab’s bounded IKEv2 exchange. This is a component reference; the negotiated protocol and key schedule remain governed by IKEv2."
+  },
+  {
+    "label": "HMAC authentication construction",
+    "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997.",
+    "doi": "10.17487/RFC2104",
+    "catalogId": "CL20103",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the HMAC construction instantiated with SHA-256 for the lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is specified by RFC 7296; it is separate from HKDF. The RFC’s historical hash examples are not the lab’s SHA-256 choice."
+  },
+  {
+    "label": "AES block-cipher component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines AES-128, the block-cipher component of this lab’s AES-GCM-16/128 ESP suite. The GCM mode and the ESP packet profile are separate references above."
   }
 ]

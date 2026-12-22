@@ -55,6 +55,60 @@
             >doi:10.17487/RFC4106</a
           >. The published encryption profile for the ESP record component.
         </li>
+        <li role="listitem">
+          <strong>GCM authenticated-encryption construction.</strong> Morris J.
+          Dworkin. Recommendation for Block Cipher Modes of Operation:
+          Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.
+          <a
+            href="https://doi.org/10.6028/NIST.SP.800-38D"
+            target="_blank"
+            rel="noopener noreferrer"
+            >doi:10.6028/NIST.SP.800-38D</a
+          >. The defining GCM construction behind the lab’s ESP encryption and
+          authentication. RFC 4106 separately supplies the IPsec nonce and
+          packet profile; this generic mode specification does not replace that
+          profile.
+        </li>
+        <li role="listitem">
+          <strong>X25519 key-agreement function.</strong> A. Langley, M.
+          Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC
+          Editor, 2016.
+          <a
+            href="https://doi.org/10.17487/RFC7748"
+            target="_blank"
+            rel="noopener noreferrer"
+            >doi:10.17487/RFC7748</a
+          >. Specifies the X25519 function used by this lab’s bounded IKEv2
+          exchange. This is a component reference; the negotiated protocol and
+          key schedule remain governed by IKEv2.
+        </li>
+        <li role="listitem">
+          <strong>HMAC authentication construction.</strong> H. Krawczyk, M.
+          Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication.
+          RFC 2104, RFC Editor, 1997.
+          <a
+            href="https://doi.org/10.17487/RFC2104"
+            target="_blank"
+            rel="noopener noreferrer"
+            >doi:10.17487/RFC2104</a
+          >. Defines the HMAC construction instantiated with SHA-256 for the
+          lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is
+          specified by RFC 7296; it is separate from HKDF. The RFC’s historical
+          hash examples are not the lab’s SHA-256 choice.
+        </li>
+        <li role="listitem">
+          <strong>AES block-cipher component.</strong> National Institute of
+          Standards and Technology (US). Advanced Encryption Standard (AES).
+          FIPS 197, updated edition, NIST, 2023.
+          <a
+            href="https://doi.org/10.6028/NIST.FIPS.197-upd1"
+            target="_blank"
+            rel="noopener noreferrer"
+            >doi:10.6028/NIST.FIPS.197-upd1</a
+          >. Defines AES-128, the block-cipher component of this lab’s
+          AES-GCM-16/128 ESP suite. The GCM mode and the ESP packet profile are
+          separate references above.
+        </li>
       </ul>
     </section>
 
