@@ -15,104 +15,39 @@
     <div id="app"></div>
     <!-- BEGIN GENERATED FURTHER READING -->
 
-    <section id="further-reading" aria-labelledby="further-reading-title">
-      <h2 id="further-reading-title">Further reading</h2>
-      <p>
-        Published specifications and original construction references for this
-        lab.
-      </p>
-      <ul role="list">
-        <li role="listitem">
-          <strong>IKEv2 specification.</strong> C. Kaufman, P. Hoffman, Y. Nir,
-          P. Eronen, T. Kivinen. Internet Key Exchange Protocol Version 2
-          (IKEv2). RFC 7296, 2014.
-          <a
-            href="https://doi.org/10.17487/RFC7296"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.17487/RFC7296</a
-          >. The protocol specification for the key-establishment exchange.
-        </li>
-        <li role="listitem">
-          <strong>IPsec architecture.</strong> S. Kent, K. Seo. Security
-          Architecture for the Internet Protocol. RFC 4301, 2005.
-          <a
-            href="https://doi.org/10.17487/RFC4301"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.17487/RFC4301</a
-          >. The architecture reference for policy processing and security
-          associations.
-        </li>
-        <li role="listitem">
-          <strong>AES-GCM for ESP.</strong> J. Viega, D. McGrew. The Use of
-          Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload
-          (ESP). RFC 4106, 2005.
-          <a
-            href="https://doi.org/10.17487/RFC4106"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.17487/RFC4106</a
-          >. The published encryption profile for the ESP record component.
-        </li>
-        <li role="listitem">
-          <strong>GCM authenticated-encryption construction.</strong> Morris J.
-          Dworkin. Recommendation for Block Cipher Modes of Operation:
-          Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.
-          <a
-            href="https://doi.org/10.6028/NIST.SP.800-38D"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.6028/NIST.SP.800-38D</a
-          >. The defining GCM construction behind the lab’s ESP encryption and
-          authentication. RFC 4106 separately supplies the IPsec nonce and
-          packet profile; this generic mode specification does not replace that
-          profile.
-        </li>
-        <li role="listitem">
-          <strong>X25519 key-agreement function.</strong> A. Langley, M.
-          Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC
-          Editor, 2016.
-          <a
-            href="https://doi.org/10.17487/RFC7748"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.17487/RFC7748</a
-          >. Specifies the X25519 function used by this lab’s bounded IKEv2
-          exchange. This is a component reference; the negotiated protocol and
-          key schedule remain governed by IKEv2.
-        </li>
-        <li role="listitem">
-          <strong>HMAC authentication construction.</strong> H. Krawczyk, M.
-          Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication.
-          RFC 2104, RFC Editor, 1997.
-          <a
-            href="https://doi.org/10.17487/RFC2104"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.17487/RFC2104</a
-          >. Defines the HMAC construction instantiated with SHA-256 for the
-          lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is
-          specified by RFC 7296; it is separate from HKDF. The RFC’s historical
-          hash examples are not the lab’s SHA-256 choice.
-        </li>
-        <li role="listitem">
-          <strong>AES block-cipher component.</strong> National Institute of
-          Standards and Technology (US). Advanced Encryption Standard (AES).
-          FIPS 197, updated edition, NIST, 2023.
-          <a
-            href="https://doi.org/10.6028/NIST.FIPS.197-upd1"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.6028/NIST.FIPS.197-upd1</a
-          >. Defines AES-128, the block-cipher component of this lab’s
-          AES-GCM-16/128 ESP suite. The GCM mode and the ESP packet profile are
-          separate references above.
-        </li>
-      </ul>
-    </section>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>IKEv2 specification.</strong> C. Kaufman, P. Hoffman, Y. Nir, P. Eronen, T. Kivinen. Internet Key Exchange Protocol Version 2 (IKEv2). RFC 7296, 2014. <a href="https://doi.org/10.17487/RFC7296" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7296</a>. The protocol specification for the key-establishment exchange.</li>
+      <li><strong>Origin of IKE&#39;s sign-and-MAC authentication.</strong> Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 400–425. <a href="https://doi.org/10.1007/978-3-540-45146-4_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-45146-4_24</a>. Presents SIGMA, the sign-and-MAC approach to authenticated Diffie-Hellman, and its use in the IKE protocols. Exhibit 02 shows the PSK form of that binding: each AUTH payload covers the sender’s own first message, the other side’s nonce and a PRF of the sender’s identity under a key derived from the X25519 exchange, with a PSK-keyed PRF where a signature would be.</li>
+      <li><strong>Attacks on IKE authentication, including offline PSK guessing.</strong> Dennis Felsch, Martin Grothe, Jörg Schwenk, Adam Czubak, Marcin Szymanek. The Dangers of Key Reuse: Practical Attacks on IPsec IKE. 27th USENIX Security Symposium, 2018, pp. 567–583. <a href="https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-felsch.pdf" target="_blank" rel="noopener noreferrer">USENIX Security 2018 paper (PDF)</a>. Shows that reusing one key pair across IKE versions and modes allows cross-protocol authentication bypasses: a Bleichenbacher oracle in an IKEv1 mode breaks its RSA-encrypted-nonce authentication and RSA-signature authentication in both IKEv1 and IKEv2. It also describes an offline dictionary attack on the PSK-based modes, which is why Exhibit 02’s PSK AUTH is only as strong as the key behind it: fresh runs here use a random 32-byte PSK, and the run controls warn that a human-chosen password of 16 bytes can still be predictable.</li>
+      <li><strong>IPsec architecture.</strong> S. Kent, K. Seo. Security Architecture for the Internet Protocol. RFC 4301, 2005. <a href="https://doi.org/10.17487/RFC4301" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4301</a>. The architecture reference for policy processing and security associations.</li>
+      <li><strong>AES-GCM for ESP.</strong> J. Viega, D. McGrew. The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP). RFC 4106, 2005. <a href="https://doi.org/10.17487/RFC4106" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4106</a>. The published encryption profile for the ESP record component.</li>
+      <li><strong>Attack on ESP without integrity protection.</strong> Jean Paul Degabriele, Kenneth G. Paterson. Attacking the IPsec Standards in Encryption-only Configurations. 2007 IEEE Symposium on Security and Privacy (SP ’07), IEEE, 2007, pp. 335–349. <a href="https://doi.org/10.1109/sp.2007.8" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2007.8</a>. Describes efficient ciphertext-only attacks that break any RFC-compliant IPsec implementation using encryption-only ESP in tunnel mode, needing only to eavesdrop on ESP traffic and inject packets. This lab’s ESP uses AES-GCM instead (Exhibit 05), so every packet is authenticated, and Exhibit 06’s receiver rejects the modified packet at the authentication stage, before it commits replay state or reads the trailer.</li>
+      <li><strong>GCM authenticated-encryption construction.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The defining GCM construction behind the lab’s ESP encryption and authentication. RFC 4106 separately supplies the IPsec nonce and packet profile; this generic mode specification does not replace that profile.</li>
+      <li><strong>X25519 key-agreement function.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Specifies the X25519 function used by this lab’s bounded IKEv2 exchange. This is a component reference; the negotiated protocol and key schedule remain governed by IKEv2.</li>
+      <li><strong>HMAC authentication construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. Defines the HMAC construction instantiated with SHA-256 for the lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is specified by RFC 7296; it is separate from HKDF. The RFC’s historical hash examples are not the lab’s SHA-256 choice.</li>
+      <li><strong>AES block-cipher component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. Defines AES-128, the block-cipher component of this lab’s AES-GCM-16/128 ESP suite. The GCM mode and the ESP packet profile are separate references above.</li>
+    </ul>
+  </section>
 
-    <!-- END GENERATED FURTHER READING -->
+<!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/">TLS Handshake</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">SSH Handshake</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ake-ladder/">AKE Ladder</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-collision/">Nonce Collision</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-quic-packet/">QUIC Packet</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
     <script type="module" src="/src/main.ts"></script>
   </body>

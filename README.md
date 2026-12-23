@@ -76,9 +76,14 @@ See [the implementation brief](docs/e-k-03-brief.md) for exact source sections, 
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **IKEv2 specification.** C. Kaufman, P. Hoffman, Y. Nir, P. Eronen, T. Kivinen. Internet Key Exchange Protocol Version 2 (IKEv2). RFC 7296, 2014. [doi:10.17487/RFC7296](https://doi.org/10.17487/RFC7296). The protocol specification for the key-establishment exchange.
+- **Origin of IKE's sign-and-MAC authentication.** Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 400–425. [doi:10.1007/978-3-540-45146-4_24](https://doi.org/10.1007/978-3-540-45146-4_24). Presents SIGMA, the sign-and-MAC approach to authenticated Diffie-Hellman, and its use in the IKE protocols. Exhibit 02 shows the PSK form of that binding: each AUTH payload covers the sender’s own first message, the other side’s nonce and a PRF of the sender’s identity under a key derived from the X25519 exchange, with a PSK-keyed PRF where a signature would be.
+- **Attacks on IKE authentication, including offline PSK guessing.** Dennis Felsch, Martin Grothe, Jörg Schwenk, Adam Czubak, Marcin Szymanek. The Dangers of Key Reuse: Practical Attacks on IPsec IKE. 27th USENIX Security Symposium, 2018, pp. 567–583. [USENIX Security 2018 paper (PDF)](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-felsch.pdf). Shows that reusing one key pair across IKE versions and modes allows cross-protocol authentication bypasses: a Bleichenbacher oracle in an IKEv1 mode breaks its RSA-encrypted-nonce authentication and RSA-signature authentication in both IKEv1 and IKEv2. It also describes an offline dictionary attack on the PSK-based modes, which is why Exhibit 02’s PSK AUTH is only as strong as the key behind it: fresh runs here use a random 32-byte PSK, and the run controls warn that a human-chosen password of 16 bytes can still be predictable.
 - **IPsec architecture.** S. Kent, K. Seo. Security Architecture for the Internet Protocol. RFC 4301, 2005. [doi:10.17487/RFC4301](https://doi.org/10.17487/RFC4301). The architecture reference for policy processing and security associations.
 - **AES-GCM for ESP.** J. Viega, D. McGrew. The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP). RFC 4106, 2005. [doi:10.17487/RFC4106](https://doi.org/10.17487/RFC4106). The published encryption profile for the ESP record component.
+- **Attack on ESP without integrity protection.** Jean Paul Degabriele, Kenneth G. Paterson. Attacking the IPsec Standards in Encryption-only Configurations. 2007 IEEE Symposium on Security and Privacy (SP ’07), IEEE, 2007, pp. 335–349. [doi:10.1109/sp.2007.8](https://doi.org/10.1109/sp.2007.8). Describes efficient ciphertext-only attacks that break any RFC-compliant IPsec implementation using encryption-only ESP in tunnel mode, needing only to eavesdrop on ESP traffic and inject packets. This lab’s ESP uses AES-GCM instead (Exhibit 05), so every packet is authenticated, and Exhibit 06’s receiver rejects the modified packet at the authentication stage, before it commits replay state or reads the trailer.
 - **GCM authenticated-encryption construction.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The defining GCM construction behind the lab’s ESP encryption and authentication. RFC 4106 separately supplies the IPsec nonce and packet profile; this generic mode specification does not replace that profile.
 - **X25519 key-agreement function.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Specifies the X25519 function used by this lab’s bounded IKEv2 exchange. This is a component reference; the negotiated protocol and key schedule remain governed by IKEv2.
 - **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). Defines the HMAC construction instantiated with SHA-256 for the lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is specified by RFC 7296; it is separate from HKDF. The RFC’s historical hash examples are not the lab’s SHA-256 choice.
@@ -87,3 +92,16 @@ See [the implementation brief](docs/e-k-03-brief.md) for exact source sections, 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
+- [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/)
+- [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
+- [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/)
+
+<!-- END GENERATED RELATED DEMOS -->

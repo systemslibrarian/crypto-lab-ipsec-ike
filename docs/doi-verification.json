@@ -113,6 +113,34 @@
       "checkedUtc": "2026-12-22T01:30:20.734843+00:00",
       "catalogRowAtCheck": 35051,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-540-45146-4_24",
+      "title": "SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols",
+      "authors": ["Hugo Krawczyk"],
+      "year": 2003,
+      "venue": "Advances in Cryptology – CRYPTO 2003",
+      "publisher": "Springer",
+      "pages": "400–425",
+      "citation": "Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 400–425.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_24",
+      "catalogId": "CL13277",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched against the Master Catalog and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1109/sp.2007.8",
+      "title": "Attacking the IPsec Standards in Encryption-only Configurations",
+      "authors": ["Jean Paul Degabriele", "Kenneth G. Paterson"],
+      "year": 2007,
+      "venue": "2007 IEEE Symposium on Security and Privacy (SP ’07)",
+      "publisher": "IEEE",
+      "pages": "335–349",
+      "citation": "Jean Paul Degabriele, Kenneth G. Paterson. Attacking the IPsec Standards in Encryption-only Configurations. 2007 IEEE Symposium on Security and Privacy (SP ’07), IEEE, 2007, pp. 335–349.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2007.8",
+      "catalogId": "CL9838",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched against the Master Catalog and OpenAlex on 2026-12-23."
     }
   ],
   "catalogSelection": {

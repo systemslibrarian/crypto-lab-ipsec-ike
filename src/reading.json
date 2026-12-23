@@ -8,6 +8,25 @@
     "note": "The protocol specification for the key-establishment exchange."
   },
   {
+    "label": "Origin of IKE's sign-and-MAC authentication",
+    "citation": "Hugo Krawczyk. SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols. Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 400–425.",
+    "doi": "10.1007/978-3-540-45146-4_24",
+    "catalogId": "CL13277",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents SIGMA, the sign-and-MAC approach to authenticated Diffie-Hellman, and its use in the IKE protocols. Exhibit 02 shows the PSK form of that binding: each AUTH payload covers the sender’s own first message, the other side’s nonce and a PRF of the sender’s identity under a key derived from the X25519 exchange, with a PSK-keyed PRF where a signature would be."
+  },
+  {
+    "label": "Attacks on IKE authentication, including offline PSK guessing",
+    "citation": "Dennis Felsch, Martin Grothe, Jörg Schwenk, Adam Czubak, Marcin Szymanek. The Dangers of Key Reuse: Practical Attacks on IPsec IKE. 27th USENIX Security Symposium, 2018, pp. 567–583.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-felsch.pdf",
+    "linkLabel": "USENIX Security 2018 paper (PDF)",
+    "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; OpenAlex (W2889321880) lists this PDF as the paper's copy.",
+    "catalogId": "CL1621",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that reusing one key pair across IKE versions and modes allows cross-protocol authentication bypasses: a Bleichenbacher oracle in an IKEv1 mode breaks its RSA-encrypted-nonce authentication and RSA-signature authentication in both IKEv1 and IKEv2. It also describes an offline dictionary attack on the PSK-based modes, which is why Exhibit 02’s PSK AUTH is only as strong as the key behind it: fresh runs here use a random 32-byte PSK, and the run controls warn that a human-chosen password of 16 bytes can still be predictable."
+  },
+  {
     "doi": "10.17487/RFC4301",
     "citation": "S. Kent, K. Seo. Security Architecture for the Internet Protocol. RFC 4301, 2005.",
     "catalogId": null,
@@ -22,6 +41,14 @@
     "checkedUtc": "2026-12-21",
     "label": "AES-GCM for ESP",
     "note": "The published encryption profile for the ESP record component."
+  },
+  {
+    "label": "Attack on ESP without integrity protection",
+    "citation": "Jean Paul Degabriele, Kenneth G. Paterson. Attacking the IPsec Standards in Encryption-only Configurations. 2007 IEEE Symposium on Security and Privacy (SP ’07), IEEE, 2007, pp. 335–349.",
+    "doi": "10.1109/sp.2007.8",
+    "catalogId": "CL9838",
+    "checkedUtc": "2026-12-23",
+    "note": "Describes efficient ciphertext-only attacks that break any RFC-compliant IPsec implementation using encryption-only ESP in tunnel mode, needing only to eavesdrop on ESP traffic and inject packets. This lab’s ESP uses AES-GCM instead (Exhibit 05), so every packet is authenticated, and Exhibit 06’s receiver rejects the modified packet at the authentication stage, before it commits replay state or reads the trailer."
   },
   {
     "label": "GCM authenticated-encryption construction",
