@@ -12,24 +12,32 @@ const root = document.querySelector<HTMLDivElement>("#app");
 if (!root) throw new Error("Application mount point is missing.");
 
 root.innerHTML = `
-  <header class="hero">
-    <nav class="topbar" aria-label="Primary">
-      <a class="brand" href="https://crypto-lab.systemslibrarian.dev/">Crypto Lab</a>
-      <div class="nav-links">
-        <a href="#lesson">Lesson</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#limits">Limits</a>
-      </div>
-    </nav>
-    <div class="hero-copy">
-      <p class="eyebrow">Executable protocol notebook · E-K-03</p>
-      <h1>From IKE policy to an authenticated ESP packet</h1>
-      <p class="lede">Construct a four-message IKEv2 transcript for one fixed cryptographic profile. Derive keys for two one-way Child SAs, then inspect what the ESP receiver accepts. Every verdict below comes from the current run.</p>
+  <div class="cl-hero">
+    <div class="cl-hero-main">
+      <h1 class="cl-hero-title">IPsec / IKE</h1>
+      <p class="cl-hero-sub">IKEv2 · ESP · RFC 7296 / 4303</p>
+      <p class="cl-hero-desc">From IKE policy to an authenticated ESP packet: construct a four-message IKEv2 transcript for one fixed cryptographic profile, derive keys for two one-way Child SAs, then inspect what the ESP receiver accepts, with every verdict below computed in the current run.</p>
       <div class="profile-strip" aria-label="Bounded cryptographic profile">
         <span>X25519 / method 31</span><span>HMAC-SHA2-256 PRF</span><span>AES-GCM-16 / 128</span><span>64-packet replay window</span>
       </div>
     </div>
-  </header>
+    <aside class="cl-hero-why" aria-label="Why it matters">
+      <span class="cl-hero-why-label">WHY IT MATTERS</span>
+      <p class="cl-hero-why-text">IPsec tunnels carry traffic between sites, clouds and remote users, and each step shown here can fail on its own. A flow the policy marks BYPASS leaves unprotected, a guessable pre-shared key can be found by offline guessing, and a receiver that acted on packets before authenticating them could be fed modified or replayed traffic.</p>
+    </aside>
+  </div>
+
+  <nav class="exhibit-strip" aria-label="Exhibits">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#policy"><span class="exhibit-strip-num" aria-hidden="true">01</span> Policy before cryptography</a></li>
+      <li><a class="exhibit-strip-item" href="#ike"><span class="exhibit-strip-num" aria-hidden="true">02</span> Four-message IKEv2</a></li>
+      <li><a class="exhibit-strip-item" href="#child-sa"><span class="exhibit-strip-num" aria-hidden="true">03</span> Two simplex SAs</a></li>
+      <li><a class="exhibit-strip-item" href="#mode-negotiation"><span class="exhibit-strip-num" aria-hidden="true">04</span> Mode negotiation</a></li>
+      <li><a class="exhibit-strip-item" href="#packet"><span class="exhibit-strip-num" aria-hidden="true">05</span> Actual ESP packet</a></li>
+      <li><a class="exhibit-strip-item" href="#replay"><span class="exhibit-strip-num" aria-hidden="true">06</span> Receiver state machine</a></li>
+      <li><a class="exhibit-strip-item" href="#rekey"><span class="exhibit-strip-num" aria-hidden="true">07</span> Child-SA rekey</a></li>
+    </ol>
+  </nav>
 
   <main id="lesson">
     <section class="workbench" aria-labelledby="workbench-title">
@@ -80,7 +88,6 @@ root.innerHTML = `
       </ul>
     </section>
   </main>
-  <footer>Crypto Lab · computed in your browser · no network packets are sent</footer>
 `;
 
 const form = required<HTMLFormElement>("#controls");
@@ -108,6 +115,11 @@ for (const control of [mode, echo, fallback]) {
   });
 }
 
+// A shared link to an exhibit (#replay, #rekey, ...) names a section that the
+// first run renders a moment after load; follow it once that run is shown.
+let pendingExhibitHash = location.hash.slice(1);
+const markCurrentExhibit = setupExhibitStrip();
+
 syncModeControls();
 void execute(false);
 
@@ -130,6 +142,11 @@ async function execute(deterministicEvidence: boolean): Promise<void> {
     if (generation !== runGeneration) return;
     results.innerHTML = renderRun(run);
     status.textContent = `${run.source} ${run.runToken} completed. All displayed verdicts belong to this run.`;
+    if (pendingExhibitHash) {
+      document.getElementById(pendingExhibitHash)?.scrollIntoView();
+      pendingExhibitHash = "";
+    }
+    markCurrentExhibit();
   } catch (error) {
     if (generation !== runGeneration) return;
     results.innerHTML = `<section class="error" role="alert"><h2>Run stopped safely</h2><p>${escapeHtml(error instanceof Error ? error.message : "Unknown computation failure.")}</p><p>No partial result is being presented as current.</p></section>`;
@@ -137,6 +154,50 @@ async function execute(deterministicEvidence: boolean): Promise<void> {
   } finally {
     if (generation === runGeneration) setBusy(false);
   }
+}
+
+/**
+ * The exhibit strip is a jump menu: each link scrolls to its exhibit, whose
+ * scroll-margin-top clears the sticky top bar. While the page scrolls, the
+ * link of the exhibit being read carries aria-current="true", which the strip
+ * underlines in the accent. A run whose tunnel fallback was refused stops at
+ * the protected Delete and renders no receiver or rekey exhibit; their links
+ * then go to the nearest earlier exhibit, the notice that explains the stop.
+ */
+function setupExhibitStrip(): () => void {
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(".exhibit-strip-item"),
+  ];
+  const targetOf = (link: HTMLAnchorElement): HTMLElement | null =>
+    document.getElementById((link.getAttribute("href") ?? "").slice(1));
+  links.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (targetOf(link)) return;
+      const earlier = links
+        .slice(0, index)
+        .reverse()
+        .map(targetOf)
+        .find((target) => target !== null);
+      if (!earlier) return;
+      event.preventDefault();
+      earlier.scrollIntoView();
+    });
+  });
+  const mark = (): void => {
+    let current = 0;
+    links.forEach((link, index) => {
+      const target = targetOf(link);
+      if (target && target.getBoundingClientRect().top <= 120) current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  mark();
+  window.addEventListener("scroll", mark, { passive: true });
+  window.addEventListener("resize", mark);
+  return mark;
 }
 
 function readOptions(deterministicEvidence: boolean): LabOptions {
@@ -176,7 +237,7 @@ function renderRun(run: LabRun): string {
       <p>${run.fixedOracleMatched === null ? "Fresh entropy: fixed transcript hashes are intentionally not expected." : `Fixed transcript oracle: ${verdict(run.fixedOracleMatched)}.`}</p>
     </section>
 
-    <section class="lesson-section" aria-labelledby="policy-title">
+    <section id="policy" class="lesson-section" aria-labelledby="policy-title">
       ${sectionNumber("01", "Policy before cryptography")}
       <h2 id="policy-title">The SPD decides; the route does something else</h2>
       <p>This outbound policy list uses the first matching rule. The lab omits inbound policy checking, policy caches and a Peer Authorization Database. Route lookup is shown beside it, but never changes the security disposition.</p>
@@ -186,7 +247,7 @@ function renderRun(run: LabRun): string {
       <aside class="callout"><strong>Installed selector subset</strong><code data-testid="narrowed-selector">${escapeHtml(formatSelector(handshake))}</code><p>The request carries the broader offer; the response carries this policy intersection.</p></aside>
     </section>
 
-    <section class="lesson-section" aria-labelledby="ike-title">
+    <section id="ike" class="lesson-section" aria-labelledby="ike-title">
       ${sectionNumber("02", "Four-message IKEv2")}
       <h2 id="ike-title">Construct the transcript and check the identity proofs</h2>
       <p>The lab constructs both sides in one process using shared in-memory inputs. The hashes identify the exact encoded messages. The peers use one fixed suite and do not exchange or select competing proposals. Identity and AUTH verification checks each protected identity and its PSK proof. The lab builds the Child SA and traffic selectors locally, without independently parsing those received payloads.</p>
@@ -205,7 +266,7 @@ function renderRun(run: LabRun): string {
       <p class="precision">The first Child SA is inside IKE_AUTH. Its proposal has no KE or INTEG transform: AEAD supplies confidentiality and integrity, and initial Child KEYMAT uses <code>prf+(SK_d, Ni | Nr)</code> without adding the X25519 secret again.</p>
     </section>
 
-    <section class="lesson-section" aria-labelledby="child-title">
+    <section id="child-sa" class="lesson-section" aria-labelledby="child-title">
       ${sectionNumber("03", "Two simplex SAs")}
       <h2 id="child-title">The proposal SPI names the receiver’s inbound SA</h2>
       <div class="table-wrap" role="region" aria-label="Installed Child security associations" tabindex="0"><table data-testid="child-sa-table"><thead><tr><th>Protected direction</th><th>Receiver-chosen SPI</th><th>AES-128 key</th><th>Salt</th></tr></thead><tbody>
@@ -224,7 +285,7 @@ function renderRun(run: LabRun): string {
 
 function renderMode(run: LabRun): string {
   const mode = run.handshake.mode;
-  return `<section class="lesson-section compact" aria-labelledby="mode-title">
+  return `<section id="mode-negotiation" class="lesson-section compact" aria-labelledby="mode-title">
     ${sectionNumber("04", "Mode negotiation")}
     <h2 id="mode-title">A request alone does not establish transport mode</h2>
     <div class="mode-ledger" data-testid="mode-ledger">
@@ -238,7 +299,7 @@ function renderMode(run: LabRun): string {
 }
 
 function renderPacket(packet: NonNullable<LabRun["packet"]>): string {
-  return `<section class="lesson-section" aria-labelledby="packet-title">
+  return `<section id="packet" class="lesson-section" aria-labelledby="packet-title">
     ${sectionNumber("05", "Actual ESP packet")}
     <h2 id="packet-title">Clear routing fields, authenticated header, encrypted trailer</h2>
     <div class="packet-strip" data-testid="packet-strip">
@@ -263,7 +324,7 @@ function renderPacket(packet: NonNullable<LabRun["packet"]>): string {
 }
 
 function renderReplay(run: LabRun): string {
-  return `<section class="lesson-section" aria-labelledby="replay-title">
+  return `<section id="replay" class="lesson-section" aria-labelledby="replay-title">
     ${sectionNumber("06", "Receiver state machine")}
     <h2 id="replay-title">Lookup, precheck, authenticate, then commit</h2>
     <p>The packets continue the one outbound SA counter after the packet above; controlled receiver views begin with stated replay-window state. An invalid tag must not move the window. An authenticated sequence is committed before this profile checks its trailer.</p>
@@ -282,7 +343,7 @@ function renderRekey(rekey: NonNullable<LabRun["rekey"]>): string {
     rekey.newSequence === 1 &&
     rekey.replayWindowsStartAt === 0 &&
     rekey.deleteExchangeType === 37;
-  return `<section class="lesson-section" aria-labelledby="rekey-title">
+  return `<section id="rekey" class="lesson-section" aria-labelledby="rekey-title">
     ${sectionNumber("07", "Child-SA rekey")}
     <h2 id="rekey-title">Overlap briefly, switch generations, retire old state</h2>
     <div class="mode-ledger">
@@ -307,7 +368,7 @@ function renderNoPacket(run: LabRun): string {
   const deletion = run.fallbackDeletion;
   const passes =
     deletion?.requestPayloadType === 42 && deletion.bothDirectionsRetired;
-  return `<section class="lesson-section stopped" data-testid="deleted-child"><h2>Packet processing stopped after a protected Delete</h2><p>Local policy rejected the tunnel fallback. The initiator sent INFORMATIONAL Message ID ${deletion?.requestMessageId ?? "—"} naming inbound SPI <code>${deletion?.requestSpi ?? "—"}</code>; the peer replied with paired inbound SPI <code>${deletion?.responseSpi ?? "—"}</code>.</p><p class="assertion ${passes ? "pass" : "fail"}">${verdict(Boolean(passes))}: both Child-SA directions were retired after the encrypted Delete exchange. The IKE SA remains established, and no ESP result is fabricated.</p></section>`;
+  return `<section id="packet" class="lesson-section stopped" data-testid="deleted-child"><h2>Packet processing stopped after a protected Delete</h2><p>Local policy rejected the tunnel fallback. The initiator sent INFORMATIONAL Message ID ${deletion?.requestMessageId ?? "—"} naming inbound SPI <code>${deletion?.requestSpi ?? "—"}</code>; the peer replied with paired inbound SPI <code>${deletion?.responseSpi ?? "—"}</code>.</p><p class="assertion ${passes ? "pass" : "fail"}">${verdict(Boolean(passes))}: both Child-SA directions were retired after the encrypted Delete exchange. The IKE SA remains established, and no ESP result is fabricated.</p></section>`;
 }
 
 function sectionNumber(number: string, label: string): string {
