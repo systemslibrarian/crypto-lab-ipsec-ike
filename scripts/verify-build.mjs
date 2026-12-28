@@ -26,9 +26,12 @@ const assetsUrl = new URL("assets/", dist);
 const assets = await readdir(assetsUrl);
 const scripts = assets.filter((name) => name.endsWith(".js"));
 const styles = assets.filter((name) => name.endsWith(".css"));
-if (scripts.length !== 1 || styles.length !== 1) {
+// The page loads one script. The Python runner of the Challenge is a second one,
+// which the page asks for only when a student starts a run.
+const main = scripts.filter((name) => index.includes(`/assets/${name}`));
+if (main.length !== 1 || styles.length !== 1) {
   throw new Error(
-    `Expected one JavaScript and one CSS asset, found ${assets.join(", ")}.`,
+    `Expected one JavaScript asset in the page and one CSS asset, found ${assets.join(", ")}.`,
   );
 }
 for (const asset of assets) {
@@ -38,7 +41,7 @@ for (const asset of assets) {
   if (bytes.length === 0) throw new Error(`Empty production asset: ${asset}`);
 }
 
-const script = await readFile(new URL(`assets/${scripts[0]}`, dist), "utf8");
+const script = await readFile(new URL(`assets/${main[0]}`, dist), "utf8");
 for (const requiredClaim of [
   "Lookup, precheck, authenticate, then commit",
   "protected Delete",

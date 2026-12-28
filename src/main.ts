@@ -7,6 +7,7 @@ import {
   type LabOptions,
   type LabRun,
 } from "./lab";
+import { mountIpsecIkeChallenge } from "./student-challenge";
 
 const root = document.querySelector<HTMLDivElement>("#app");
 if (!root) throw new Error("Application mount point is missing.");
@@ -36,6 +37,7 @@ root.innerHTML = `
       <li><a class="exhibit-strip-item" href="#packet"><span class="exhibit-strip-num" aria-hidden="true">05</span> Actual ESP packet</a></li>
       <li><a class="exhibit-strip-item" href="#replay"><span class="exhibit-strip-num" aria-hidden="true">06</span> Receiver state machine</a></li>
       <li><a class="exhibit-strip-item" href="#rekey"><span class="exhibit-strip-num" aria-hidden="true">07</span> Child-SA rekey</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
     </ol>
   </nav>
 
@@ -89,6 +91,8 @@ root.innerHTML = `
     </section>
   </main>
 `;
+
+mountIpsecIkeChallenge(required<HTMLElement>("#challenge"));
 
 const form = required<HTMLFormElement>("#controls");
 const mode = required<HTMLSelectElement>("#mode");

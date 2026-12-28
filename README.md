@@ -26,6 +26,29 @@ The same in-memory run constructs both peers and all four messages for one fixed
 
 Fresh learner runs generate new X25519 private scalars, nonces, IKE SPIs, Child-SA SPIs and a binary teaching PSK with Web Crypto. The “Load fixed evidence” control is the only deterministic application seam. It pins published RFC 8031 X25519 inputs plus project-owned IKE and ESP transcript oracles independently recomputed with Node’s cryptographic implementation in tests.
 
+## Challenge: The Replay Window
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives                                                                                                               | It must return                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| the size of the replay window, and ten packets in the order of arrival, each with its sequence number and whether its tag is valid | a list of ten answers: `True` if the receiver accepts the packet, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then seals real ESP packets under a fresh key and gives them to `receiveEspPacket`, the receiver of exhibit 06.
+
+| Program                                                    | Predicted wins | Why                                                                            |
+| ---------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------ |
+| The worked solution                                        | every game     | It remembers the accepted numbers and moves the window only after a valid tag. |
+| The starter, which answers `False` for everything          | none           | In every game at least three packets are accepted.                             |
+| A program that moves the window before it looks at the tag | none           | In every game a changed packet would then push a good one out.                 |
+| The best guess without the facts                           | 1 in 902       | The answers are drawn first, and the 902 possible lists are equally likely.    |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about one receiver with one security association. It says nothing about rekeying or about a lookup that fails.
+
+The rules of the game are in `src/challenge/replay-window.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `ipsec-ike-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python has no AES of its own, so the kit seals the packets with HMAC-SHA-256. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## Run locally
 
 Requires Node.js 22.13.x, an even-numbered Node.js release from 24 onward, or Node.js 26+.
@@ -46,6 +69,13 @@ npm run build
 npm run test:e2e
 npm run test:mutations
 ```
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and `npm run test:coverage` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Security boundaries
 

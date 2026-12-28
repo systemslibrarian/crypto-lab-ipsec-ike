@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T00:59:11.622Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "ee6987a63bb7afbfe253da199ccf0f3e45b5d7028a49b946aeed0abe83e18ba8",
+  "baselineArtifactSha256": "0ff31864344bfdb38332c0469a83abc992cf756b36989f98ab8becfc377e8a08",
+  "restoredArtifactSha256": "0ff31864344bfdb38332c0469a83abc992cf756b36989f98ab8becfc377e8a08",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "5b283570ed2ff74d9aa4c36518c0e517c37d55965e010dfe18a9ff3f6d430461",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "4b5c239d46bc03e27f9f61eb75b1a065a93722d66439e2b27bb57855802b4e24",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a changed packet arrives with a good tag",
+      "file": "src/challenge/replay-window.ts",
+      "artifactSha256": "3cc509a3773280b7bb6714d218407de282dba4579c1420144a5a17dd1a33c351",
+      "failedTest": "reproduces every list that was worked out by hand, with real ESP packets"
+    },
+    {
+      "name": "the receiver forgets what it accepted",
+      "file": "src/challenge/replay-window.ts",
+      "artifactSha256": "ff0b2ca45c722b5cfa98ed6fc56f730a07879705756627b4ba619daf341ae657",
+      "failedTest": "reproduces every list that was worked out by hand, with real ESP packets"
+    },
+    {
+      "name": "the receiver always has a window of 64",
+      "file": "src/challenge/replay-window.ts",
+      "artifactSha256": "57ec529ccd1c279baa1e304e645a85d152ac86d948ea31766661565820af365a",
+      "failedTest": "reproduces every list that was worked out by hand, with real ESP packets"
+    }
+  ],
+  "allKilled": true
+}

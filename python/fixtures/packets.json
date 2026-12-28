@@ -1,0 +1,77 @@
+{
+  "about": "Packet sequences with answers worked out by hand from the replay check of ESP (RFC 4303, section 3.4.3). The page test and the Python kit read this file.",
+  "cases": [
+    {
+      "why": "Order does not matter inside the window. The number 38 is 64 below 102, so it is too old, and 39 is not.",
+      "window_size": 64,
+      "packets": [
+        {"packet": "P1", "sequence": 100, "valid_tag": true},
+        {"packet": "P2", "sequence": 102, "valid_tag": true},
+        {"packet": "P3", "sequence": 101, "valid_tag": true},
+        {"packet": "P4", "sequence": 101, "valid_tag": true},
+        {"packet": "P5", "sequence": 38, "valid_tag": true},
+        {"packet": "P6", "sequence": 39, "valid_tag": true},
+        {"packet": "P7", "sequence": 39, "valid_tag": true}
+      ],
+      "accepted": [true, true, true, false, false, true, false]
+    },
+    {
+      "why": "A packet with a bad tag changes nothing. It neither moves the window nor uses up its number.",
+      "window_size": 32,
+      "packets": [
+        {"packet": "P1", "sequence": 50, "valid_tag": true},
+        {"packet": "P2", "sequence": 90, "valid_tag": false},
+        {"packet": "P3", "sequence": 51, "valid_tag": true},
+        {"packet": "P4", "sequence": 52, "valid_tag": false},
+        {"packet": "P5", "sequence": 52, "valid_tag": true},
+        {"packet": "P6", "sequence": 20, "valid_tag": true},
+        {"packet": "P7", "sequence": 21, "valid_tag": true}
+      ],
+      "accepted": [true, false, true, false, true, false, true]
+    },
+    {
+      "why": "A jump forward moves the window, and numbers fall out at the old end.",
+      "window_size": 128,
+      "packets": [
+        {"packet": "P1", "sequence": 10, "valid_tag": true},
+        {"packet": "P2", "sequence": 138, "valid_tag": true},
+        {"packet": "P3", "sequence": 10, "valid_tag": true},
+        {"packet": "P4", "sequence": 11, "valid_tag": true},
+        {"packet": "P5", "sequence": 300, "valid_tag": true},
+        {"packet": "P6", "sequence": 172, "valid_tag": true},
+        {"packet": "P7", "sequence": 173, "valid_tag": true},
+        {"packet": "P8", "sequence": 138, "valid_tag": true}
+      ],
+      "accepted": [true, true, false, true, true, false, true, false]
+    },
+    {
+      "why": "The window is empty at the start. A bad tag on the first packet does not use its number.",
+      "window_size": 64,
+      "packets": [
+        {"packet": "P1", "sequence": 5, "valid_tag": false},
+        {"packet": "P2", "sequence": 5, "valid_tag": true},
+        {"packet": "P3", "sequence": 5, "valid_tag": true},
+        {"packet": "P4", "sequence": 1, "valid_tag": true},
+        {"packet": "P5", "sequence": 2, "valid_tag": false},
+        {"packet": "P6", "sequence": 2, "valid_tag": true}
+      ],
+      "accepted": [false, true, false, true, false, true]
+    },
+    {
+      "why": "A number that is still in the window is a replay. A number below the window is too old.",
+      "window_size": 32,
+      "packets": [
+        {"packet": "P1", "sequence": 40, "valid_tag": true},
+        {"packet": "P2", "sequence": 41, "valid_tag": true},
+        {"packet": "P3", "sequence": 72, "valid_tag": true},
+        {"packet": "P4", "sequence": 41, "valid_tag": true},
+        {"packet": "P5", "sequence": 42, "valid_tag": true},
+        {"packet": "P6", "sequence": 40, "valid_tag": true},
+        {"packet": "P7", "sequence": 104, "valid_tag": true},
+        {"packet": "P8", "sequence": 72, "valid_tag": true},
+        {"packet": "P9", "sequence": 73, "valid_tag": true}
+      ],
+      "accepted": [true, true, true, false, true, false, true, false, true]
+    }
+  ]
+}
