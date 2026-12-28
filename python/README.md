@@ -40,7 +40,7 @@ packets can be lost. All packets belong to one security association, so there is
 accepts the packet, `False` if not.
 
 You win a game when all ten answers are right. At least three packets are accepted and at least three
-are rejected. Guessing wins about 1 game in 900. You may call `scenario.info()` up to 8 times per game.
+are rejected. Guessing wins about 1 game in 882. You may call `scenario.info()` up to 8 times per game.
 
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.

@@ -40,8 +40,8 @@ A game is won only when all answers agree with the lab. The lab computes no outc
 | ---------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------ |
 | The worked solution                                        | every game     | It remembers the accepted numbers and moves the window only after a valid tag. |
 | The starter, which answers `False` for everything          | none           | In every game at least three packets are accepted.                             |
-| A program that moves the window before it looks at the tag | none           | In every game a changed packet would then push a good one out.                 |
-| The best guess without the facts                           | 1 in 902       | The answers are drawn first, and the 902 possible lists are equally likely.    |
+| A program that moves the window before it looks at the tag | none           | In every game it would then reject at least one good packet.                   |
+| The best guess without the facts                           | 1 in 882       | The answers are drawn first, and the 882 possible lists are equally likely.    |
 
 The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about one receiver with one security association. It says nothing about rekeying or about a lookup that fails.
 

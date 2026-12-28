@@ -11,7 +11,7 @@ export function mountIpsecIkeChallenge(panel: HTMLElement): void {
     intro:
       "Exhibit 06 shows single decisions of the receiver. Now ten packets arrive one after another, and every accepted packet changes what the receiver does next. You write the rule that names the accepted packets. Then the lab protects all ten packets with real encryption and gives them to its receiver in the same order.",
     rules:
-      "Every game has 10 new packets. At least 3 are accepted and at least 3 are not. There are 902 possible lists of answers and all are equally likely, so guessing wins about 1 game in 902. You win a game when all 10 predictions are right. An exception, a wrong return type or a timeout stops the run as an error, and an error is never counted as a win.",
+      "Every game has 10 new packets. At least 3 are accepted and at least 3 are not. There are 882 possible lists of answers and all are equally likely, so guessing wins about 1 game in 882. You win a game when all 10 predictions are right. An exception, a wrong return type or a timeout stops the run as an error, and an error is never counted as a win.",
     exercise: {
       id: "replay-window",
       label: "Follow the replay window",

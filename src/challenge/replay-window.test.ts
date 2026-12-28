@@ -72,9 +72,9 @@ describe("Replay window Challenge", () => {
     }
   });
 
-  it("draws the 902 lists of answers, and all four careless rules fail every time", () => {
+  it("draws the 882 lists of answers, and all four careless rules fail every time", () => {
     const lists = new Set<string>();
-    for (let draw = 0; draw < 4000; draw += 1) {
+    for (let draw = 0; draw < 6000; draw += 1) {
       const scene = drawScene();
       const { right, careless } = readScene(scene);
       const accepted = right.filter(Boolean).length;
@@ -83,9 +83,19 @@ describe("Replay window Challenge", () => {
         expect(answers, reader).not.toEqual(right);
       lists.add(right.join());
     }
-    // 4,000 draws from 902 equally likely lists give about 891 different ones, and never many fewer.
-    expect(lists.size).toBeGreaterThan(865);
-    expect(lists.size).toBeLessThanOrEqual(902);
+    // 912 lists have at least three of each. In 30 of them no rejected packet stands between two
+    // accepted ones. That leaves 882, and 6,000 draws miss about one of them.
+    const possible = Array.from({ length: 1024 }, (_, bits) =>
+      Array.from({ length: 10 }, (_, place) => ((bits >> place) & 1) === 1),
+    ).filter((list) => {
+      const accepted = list.filter(Boolean).length;
+      const between = list.slice(list.indexOf(true), list.lastIndexOf(true));
+      return accepted >= 3 && accepted <= 7 && between.includes(false);
+    });
+    expect(possible).toHaveLength(882);
+    const names = new Set(possible.map((list) => list.join()));
+    for (const list of lists) expect(names.has(list), list).toBe(true);
+    expect(lists.size).toBeGreaterThan(870);
   }, 30_000);
 
   it("says at which step each packet stopped, and how far the window reached", async () => {

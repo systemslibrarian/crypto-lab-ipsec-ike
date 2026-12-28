@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T00:59:11.622Z",
+  "recordedAt": "2026-12-28T16:31:20.797Z",
   "testFile": "src/challenge",
   "sourceSha256": "ee6987a63bb7afbfe253da199ccf0f3e45b5d7028a49b946aeed0abe83e18ba8",
-  "baselineArtifactSha256": "0ff31864344bfdb38332c0469a83abc992cf756b36989f98ab8becfc377e8a08",
-  "restoredArtifactSha256": "0ff31864344bfdb38332c0469a83abc992cf756b36989f98ab8becfc377e8a08",
+  "baselineArtifactSha256": "4e57c5ad71b8466eb6f4e0b202aa4e1ec7dcd62f3b456638f5d40a0d8a1da29d",
+  "restoredArtifactSha256": "4e57c5ad71b8466eb6f4e0b202aa4e1ec7dcd62f3b456638f5d40a0d8a1da29d",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "5b283570ed2ff74d9aa4c36518c0e517c37d55965e010dfe18a9ff3f6d430461",
+      "artifactSha256": "33151d0db4f960746ffc96fdd042b613f2f52d070041d3eb3b705dac2baaebee",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "4b5c239d46bc03e27f9f61eb75b1a065a93722d66439e2b27bb57855802b4e24",
+      "artifactSha256": "7e0d54c98afe2d1bcc739892e2ff4f848f2aa330627bd7da2ffb531b9a896b0e",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a changed packet arrives with a good tag",
       "file": "src/challenge/replay-window.ts",
-      "artifactSha256": "3cc509a3773280b7bb6714d218407de282dba4579c1420144a5a17dd1a33c351",
+      "artifactSha256": "170b559535faafbcacb5243efd573bec4bbd6ee08be1711732bf3c026384f4c7",
       "failedTest": "reproduces every list that was worked out by hand, with real ESP packets"
     },
     {
       "name": "the receiver forgets what it accepted",
       "file": "src/challenge/replay-window.ts",
-      "artifactSha256": "ff0b2ca45c722b5cfa98ed6fc56f730a07879705756627b4ba619daf341ae657",
+      "artifactSha256": "5456ace5e2eae0ab5f2a1a0c63efdfaedfaaa835f6f20c7d37553bd878b1d02c",
       "failedTest": "reproduces every list that was worked out by hand, with real ESP packets"
     },
     {
       "name": "the receiver always has a window of 64",
       "file": "src/challenge/replay-window.ts",
-      "artifactSha256": "57ec529ccd1c279baa1e304e645a85d152ac86d948ea31766661565820af365a",
+      "artifactSha256": "7d3ffd731503fc34e0676990ebb3a1745dd50557520c9198da46a03e5792c083",
       "failedTest": "reproduces every list that was worked out by hand, with real ESP packets"
     }
   ],

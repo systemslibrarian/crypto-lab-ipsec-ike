@@ -45,9 +45,10 @@ class ReplayWindowTests(FrameChecks, unittest.TestCase):
             lists[tuple(answers)] += 1
             sizes[size] += 1
         self.assertEqual(set(sizes), set(oracle.SIZES))
-        # 912 lists have at least three of each, and 10 of them have no rejected packet between two
-        # accepted ones. That leaves 902, with 10 games each on average.
+        # 912 lists have at least three of each, and 30 of them have no rejected packet between two
+        # accepted ones. That leaves 882, with 10 games each on average.
         self.assertGreater(len(lists), 880)
+        self.assertLessEqual(len(lists), 882)
         self.assertLess(max(lists.values()), 35)
 
     def test_a_packet_opens_only_with_its_key_and_only_unchanged(self):
